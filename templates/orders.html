@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📜 Order History (Database)</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-primary">Back to Menu</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered bg-white shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date & Time</th>
+                        <th>Items</th>
+                        <th>Payment</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.date_created.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% for item in order.items %}
+                                {{ item.item_name }} (x{{ item.quantity }})<br>
+                            {% endfor %}
+                        </td>
+                        <td><span class="badge bg-info text-dark">{{ order.payment_method }}</span></td>
+                        <td class="fw-bold">${{ "%.2f"|format(order.total) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
